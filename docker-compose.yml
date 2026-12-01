@@ -18,7 +18,7 @@ services:
 
   lgtm:
     profiles: [observability]
-    image: grafana/otel-lgtm:0.40.0
+    image: grafana/otel-lgtm:0.41.2
     container_name: vernetzt-lgtm-dev
     ports:
       - "127.0.0.1:3000:3000"   # Grafana UI
