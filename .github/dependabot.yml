@@ -13,6 +13,16 @@ updates:
     labels: [dependencies]
     commit-message:
       prefix: chore(deps)
+    ignore:
+      # Stay on .NET 10 (LTS): the packages that ship with the runtime follow the target framework
+      - dependency-name: 'Microsoft.AspNetCore.*'
+        update-types: ["version-update:semver-major"]
+      - dependency-name: 'Microsoft.Extensions.*'
+        update-types: ["version-update:semver-major"]
+      - dependency-name: 'Microsoft.EntityFrameworkCore*'
+        update-types: ["version-update:semver-major"]
+      - dependency-name: 'System.*'
+        update-types: ["version-update:semver-major"]
     groups:
       # One PR for all CVE fixes: single-package PRs cannot pass the CI audit while others are open
       nuget-security:
