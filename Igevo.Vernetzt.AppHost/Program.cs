@@ -31,7 +31,7 @@ var mailpitSmtpEndpoint = mailpitRelay.GetEndpoint("smtp");
 // Shared key that restricts the public API to the public portal; new for every AppHost start.
 var publicApiAccessKey = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
 
-var server = builder.AddProject<Projects.Igevo_Vernetzt_Server>("server")
+var server = builder.AddDotnetProject("server", "../Igevo.Vernetzt.Server/Igevo.Vernetzt.Server.csproj")
     .WithEnvironment("PublicApi__AccessKey", publicApiAccessKey)
     // HTTPS (dev certificate) for clients that refuse credentials over plain HTTP, e.g. macOS/iOS
     // Contacts with CardDAV: https://localhost:7142/carddav/. The web app keeps using HTTP via Vite.

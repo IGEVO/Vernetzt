@@ -6,9 +6,7 @@
             "type": "process",
             "command": "dotnet",
             "args": [
-                "watch",
                 "run",
-                "--non-interactive",
                 "--project",
                 "${workspaceFolder}/Igevo.Vernetzt.AppHost/Igevo.Vernetzt.AppHost.csproj"
             ],
