@@ -1,5 +1,6 @@
 using System.Net.Mail;
 using System.Net.Sockets;
+using MailKit;
 using MailKit.Security;
 using MimeKit;
 using Igevo.Vernetzt.Infrastructure.Observability;
