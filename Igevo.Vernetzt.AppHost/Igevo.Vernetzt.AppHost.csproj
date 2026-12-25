@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/17.0.2">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -10,7 +10,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
     <PackageReference Include="Aspire.Hosting.JavaScript" Version="17.0.2" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
     <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.16" />
@@ -18,10 +19,6 @@
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
     <!-- Transitive via Aspire; 18.1.0 is vulnerable (GHSA-r5w3-c3gf-w53h). Remove once Aspire ships >= 18.1.2 -->
     <PackageReference Include="YamlDotNet" Version="18.1.2" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\Igevo.Vernetzt.Server\Igevo.Vernetzt.Server.csproj" IsAspireProjectResource="true" />
   </ItemGroup>
 
 </Project>

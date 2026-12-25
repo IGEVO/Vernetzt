@@ -70,15 +70,17 @@ Es gibt zwei Wege:
 
 **A: Dev Container.** Das Projekt in VS Code öffnen und **Reopen in Container** wählen. Danach den Task `aspire: run` starten.
 
-**B: Lokal** (volles Debugging und Hot Reload). Voraussetzungen: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10), [Node.js 24](https://nodejs.org/), [Aspire CLI](https://get.aspire.dev), [Docker](https://www.docker.com/products/docker-desktop/) (Aspire startet Mailpit und Grafana als Container).
+**B: Lokal** (volles Debugging). Voraussetzungen: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10), [Node.js 24](https://nodejs.org/), [Aspire CLI](https://get.aspire.dev), [Docker](https://www.docker.com/products/docker-desktop/) (Aspire startet Mailpit und Grafana als Container).
 
 ```bash
 dotnet dev-certs https --trust
 dotnet restore
-dotnet watch run --project Igevo.Vernetzt.AppHost
+dotnet run --project Igevo.Vernetzt.AppHost
 ```
 
 Ein Aspire-Workload ist nicht nötig. Der AppHost braucht aber die [Aspire CLI](https://get.aspire.dev): `dotnet tool install -g Aspire.Cli` (vorhandene Installation: `dotnet tool update -g Aspire.Cli`).
+
+Änderungen an den beiden Oberflächen erscheinen sofort (Hot Reload). Nach Änderungen am Server diesen im Aspire-Dashboard mit **Rebuild** neu bauen oder `aspire resource server rebuild` ausführen; `dotnet watch` unterstützt der AppHost derzeit nicht.
 
 | Dienst | Adresse |
 |---|---|
