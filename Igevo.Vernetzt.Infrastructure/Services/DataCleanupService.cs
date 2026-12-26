@@ -1,4 +1,5 @@
 using Igevo.Vernetzt.Core.Configuration;
+using Igevo.Vernetzt.Core.Enums;
 using Igevo.Vernetzt.Core.Interfaces.Repositories;
 using Igevo.Vernetzt.Core.Interfaces.Services;
 using Igevo.Vernetzt.Infrastructure.Data;
@@ -69,13 +70,16 @@ public class DataCleanupService : IDataCleanupService
             // 6. Delete past events with their images and documents once the retention period has passed
             result.DeletedPastEvents = await CleanupPastEventsAsync(cancellationToken);
 
+            // 7. Delete images of finished social media posts, later the posts themselves
+            result.DeletedSocialPosts = await CleanupSocialPostsAsync(cancellationToken);
+
             _logger.LogInformation(
                 "Data cleanup completed. Deleted: AuditLogs={AuditLogs}, InvitationTokens={InvitationTokens}, " +
                 "EmailRelayTokens={EmailRelayTokens}, ConsumedLoginTokens={ConsumedLoginTokens}, " +
-                "CardDavTokens={CardDavTokens}, PastEvents={PastEvents}, Total={Total}",
+                "CardDavTokens={CardDavTokens}, PastEvents={PastEvents}, SocialPosts={SocialPosts}, Total={Total}",
                 result.DeletedAuditLogs, result.DeletedInvitationTokens,
                 result.DeletedEmailRelayTokens, result.DeletedConsumedLoginTokens, result.DeletedCardDavTokens,
-                result.DeletedPastEvents, result.TotalDeleted);
+                result.DeletedPastEvents, result.DeletedSocialPosts, result.TotalDeleted);
         }
         catch (Exception ex)
         {
@@ -127,6 +131,42 @@ public class DataCleanupService : IDataCleanupService
         }
 
         return deleted;
+    }
+
+    /// <summary>Days after which the rendered images of published and discarded social media posts are deleted.</summary>
+    internal const int SocialPostImageRetentionDays = 30;
+
+    /// <summary>
+    /// Images of finished posts go first (they may show people); the posts follow with the retention period of past events.
+    /// </summary>
+    private async Task<int> CleanupSocialPostsAsync(CancellationToken cancellationToken)
+    {
+        var finished = _context.SocialPosts
+            .Where(p => p.Status == SocialPostStatus.Published || p.Status == SocialPostStatus.Discarded || p.Status == SocialPostStatus.Deleted);
+
+        var imageCutoff = DateTime.UtcNow.AddDays(-SocialPostImageRetentionDays);
+        foreach (var post in await finished.Where(p => p.ImageCount > 0 && p.UpdatedAt < imageCutoff).ToListAsync(cancellationToken))
+        {
+            try
+            {
+                await _fileStorage.DeleteDirectoryAsync(post.ImageDirectory, cancellationToken);
+                await _context.SocialPosts.Where(p => p.Id == post.Id)
+                    .ExecuteUpdateAsync(p => p.SetProperty(x => x.ImageCount, 0), cancellationToken);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                // The image count is unchanged, so the next run tries again.
+                _logger.LogError(ex, "Could not delete images of social media post {PostId}", post.Id);
+            }
+        }
+
+        if (_appSettings.PastEventRetentionDays <= 0)
+        {
+            return 0;
+        }
+
+        var cutoff = DateTime.UtcNow.AddDays(-_appSettings.PastEventRetentionDays);
+        return await finished.Where(p => p.ImageCount == 0 && p.UpdatedAt < cutoff).ExecuteDeleteAsync(cancellationToken);
     }
 
     private async Task<int> CleanupConsumedLoginTokensAsync(CancellationToken cancellationToken)

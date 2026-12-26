@@ -441,3 +441,42 @@ export interface PendingItemsOverviewDto {
   assignments: PendingAssignmentConsentDto[]
   contextEmails: PendingContextEmailDto[]
 }
+
+/** 0 = event, 1 = monthly overview */
+export type SocialPostKind = 0 | 1
+/** 0 = draft, 1 = approved, 2 = published, 3 = discarded; permanently deleted posts (4) are never returned */
+export type SocialPostStatus = 0 | 1 | 2 | 3
+export interface SocialPostSummaryDto {
+  id: string; kind: SocialPostKind; status: SocialPostStatus; title: string; scheduledAtUtc: string
+  imageCount: number; needsReview: boolean; version: string; publishedAt?: string | null
+}
+export interface SocialPostEventDto {
+  eventId: string; title: string; location?: string | null; organizer?: string | null; date: string
+  isHighlight: boolean; selected: boolean; shortTitle?: string | null; shortLocation?: string | null
+}
+export interface SocialPostMediaDto { id: string; fileName: string; previewUrl: string; selected: boolean }
+export interface SocialPostDto extends SocialPostSummaryDto {
+  caption: string; warnings: string[]; blockingReasons: string[]
+  events: SocialPostEventDto[]; media: SocialPostMediaDto[]
+  approvedAt?: string | null; approvedByName?: string | null
+}
+export interface UpdateSocialPostDto {
+  caption: string; scheduledAtUtc: string; excludedMediaIds: string[]
+  items: { eventId: string; shortTitle?: string | null; shortLocation?: string | null }[]
+}
+export interface SocialTemplateDto {
+  backgroundColor: string
+  titleX: number; titleY: number; titleWidth: number; titleAlign: 'left' | 'center' | 'right'
+  monthColor: string; monthSize: number; yearColor: string; yearSize: number
+  eventsX: number; eventsY: number; eventsWidth: number; eventsHeight: number
+  dateColor: string; dateSize: number; eventTitleColor: string; eventTitleSize: number
+  detailColor: string; detailSize: number; organizerSize: number
+}
+export interface SocialSettingsDto {
+  enabled: boolean; eventLeadDays: number[]; monthlyEnabled: boolean; monthlyLeadDays: number
+  postTime: string; draftDays: number; notificationEmail: string
+  eventCaption: string; monthlyCaption: string; template: SocialTemplateDto
+}
+/** 0 = title background, 1 = events background, 2/3/4 = regular, bold and italic font */
+export type SocialAsset = 0 | 1 | 2 | 3 | 4
+export interface SocialSettingsResultDto { settings: SocialSettingsDto; assets: SocialAsset[] }

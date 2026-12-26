@@ -24,8 +24,10 @@ public class DataCleanupResult
     public int DeletedConsumedLoginTokens { get; set; }
     public int DeletedCardDavTokens { get; set; }
     public int DeletedPastEvents { get; set; }
+    public int DeletedSocialPosts { get; set; }
     public DateTime CleanupTimestamp { get; set; } = DateTime.UtcNow;
 
     public int TotalDeleted => DeletedAuditLogs + DeletedInvitationTokens +
-        DeletedEmailRelayTokens + DeletedConsumedLoginTokens + DeletedCardDavTokens + DeletedPastEvents;
+        DeletedEmailRelayTokens + DeletedConsumedLoginTokens + DeletedCardDavTokens + DeletedPastEvents +
+        DeletedSocialPosts;
 }

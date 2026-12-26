@@ -134,6 +134,13 @@ Event (always public – Vernetzt does not organize internal events)
   ├─ ClubId XOR DepartmentId (department events include the events of their groups)
   └─ Media (images, posters, attachments)
 
+SocialPost (draft for the operator's Facebook/Instagram channels, created from events)
+  ├─ Kind (Event | MonthlyOverview), Status (Draft, Approved, Published, Discarded, Deleted = empty marker against re-creation)
+  ├─ EventId + LeadDays, or Month (unique, prevents duplicate drafts)
+  ├─ Items (JSON: selected events with optional short texts for the image), ExcludedMediaIds, Caption
+  ├─ ScheduledAtUtc, ApprovedAt/ApprovedById, Fingerprint (any change of the content withdraws the approval)
+  └─ Settings and template: AppSetting `Social.*`; rendered images: file storage `social-posts/{Id}`
+
 ContactAssignment (proper entity, not just junction)
   ├─ UserId, ClubId (nullable), DepartmentId (nullable)
   ├─ ContactPositionId (optional)

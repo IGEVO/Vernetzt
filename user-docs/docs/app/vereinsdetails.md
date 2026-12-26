@@ -94,7 +94,7 @@ Jeder Termin, den du in Vernetzt einträgst, ist öffentlich sichtbar: in Vernet
 Vernetzt ist nicht für vereinsinterne Termine gedacht (z. B. Vorstandssitzungen oder Trainerbesprechungen). Plane solche Termine bitte weiter in euren eigenen Werkzeugen.
 :::
 
-Mit **Highlight** hebst du besonders wichtige Termine hervor. Sie erscheinen im Hauptkalender und im Portal unter den Highlights.
+Mit **Highlight** hebst du besonders wichtige Termine hervor. Sie erscheinen im Hauptkalender und im Portal unter den Highlights. Der Betreiber kann Highlights samt ihren Bildern außerdem auf seinen Facebook- und Instagram-Kanälen veröffentlichen. Lade deshalb nur Bilder hoch, die dafür freigegeben sind.
 
 ## Bereich 6: iCal-Kalenderlinks
 

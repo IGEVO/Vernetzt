@@ -53,6 +53,7 @@ Wer Daten in Vernetzt einträgt, macht sie mindestens der Verwaltung und den Kon
 | Amtsadresse je Zuordnung | Rollenbezogene Kommunikation | Datenbank | wie die Zuordnung; unbestätigt eingeschränkt |
 | Vereins-/Abteilungs-Stammdaten (inkl. Webseite und Social-Media-Links) | öffentliche Stamminformation | Datenbank | öffentlich einsehbar |
 | Termine inkl. Bilder und Dokumente | öffentlicher Veranstaltungskalender | Datenbank + Dateispeicher; zwölf Monate nach Terminende automatisch gelöscht | öffentlich einsehbar (Portal, Kalender-Abos) |
+| Social-Media-Beiträge (Texte und Bilder aus Terminen, freigebende Person) | Termine auf Facebook und Instagram ankündigen | Datenbank + Dateispeicher; Bilder 30 Tage nach Abschluss, Beiträge nach derselben Frist wie Termine automatisch gelöscht | SystemAdmin und Manager |
 | Rollen/Berechtigungen | Zugriffskontrolle | Datenbank | Verwaltungsrollen, systemseitige Prüfung |
 | Audit-Log-Einträge | Nachvollziehbarkeit und Sicherheit | Datenbank | primär SystemAdmin |
 | Avatare | visuelle Zuordnung | Dateispeicher + Datenbank-Referenz | je nach Entität sichtbar |
@@ -72,6 +73,12 @@ Vernetzt setzt keine Tracking- oder Werbe-Cookies und lädt keine Inhalte von fr
 Profilbilder werden vom Browser nur kurz zwischengespeichert und bei jeder Anzeige beim Server nachgeprüft.
 
 Adressen von Vereinen sind mit einer Suche auf OpenStreetMap verlinkt. Erst wenn du den Link anklickst, ruft dein Browser die Seite von OpenStreetMap auf.
+
+## Beiträge auf Facebook und Instagram
+
+Der Betreiber kann öffentliche Termine und ihre Bilder auf seinen Kanälen bei Facebook und Instagram ankündigen. Vernetzt bereitet die Beiträge vor. Veröffentlicht werden sie von Hand, Vernetzt selbst übermittelt keine Daten an Facebook oder Instagram.
+
+Was dort veröffentlicht wurde, löscht Vernetzt nicht. Das übernimmt der Betreiber direkt im jeweiligen Kanal.
 
 ## E-Mail-Versand ohne Offenlegung der Empfänger
 

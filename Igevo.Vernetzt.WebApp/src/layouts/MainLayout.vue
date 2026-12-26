@@ -84,6 +84,7 @@ async function logout(): Promise<void> { await auth.logout(); await router.repla
         <v-list-item to="/kontakte" prepend-icon="mdi-card-account-details" title="Kontakte" />
         <v-list-item to="/emails/send" prepend-icon="mdi-email" title="E-Mail versenden" />
         <v-list-item to="/calendar/main" prepend-icon="mdi-calendar-month" title="Kalender" />
+        <v-list-item v-if="admin" to="/social-media" prepend-icon="mdi-bullhorn" title="Social Media" />
         <v-list-group v-if="admin" value="admin">
           <template #activator="{ props }"><v-list-item v-bind="props" prepend-icon="mdi-shield-account" title="Administration" /></template>
           <v-list-item to="/admin/club-types" title="Vereinstypen" />
@@ -93,6 +94,7 @@ async function logout(): Promise<void> { await auth.logout(); await router.repla
           <v-list-item to="/admin/users" title="Benutzerverwaltung" />
           <v-list-item to="/admin/pending" title="Ausstehende Bestätigungen" />
           <v-list-item v-if="systemAdmin" to="/admin/audit-log" title="Audit-Log" />
+          <v-list-item v-if="systemAdmin" to="/admin/social-media" title="Social-Media-Einstellungen" />
           <v-list-item v-if="systemAdmin" to="/admin/settings" title="Systemeinstellungen" />
         </v-list-group>
       </v-list>
@@ -104,5 +106,7 @@ async function logout(): Promise<void> { await auth.logout(); await router.repla
 </template>
 
 <style scoped>
+/* Same look as Vuetify's inline `hidden`, but allows sticky elements inside pages. */
+.v-layout { overflow: clip !important; }
 .brand-link { align-items: center; color: white; display: inline-flex; gap: 10px; text-decoration: none; }
 </style>
