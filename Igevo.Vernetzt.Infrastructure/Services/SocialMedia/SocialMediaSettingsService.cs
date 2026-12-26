@@ -21,7 +21,7 @@ public sealed class SocialMediaSettingsService(
     internal const string KeySettings = "Social.Settings";
     internal const string KeyAssets = "Social.Assets";
     private const int MaxFontBytes = 5 * 1024 * 1024;
-    private const int MaxImageBytes = 15 * 1024 * 1024;
+    private const int MaxImageBytes = 7 * 1024 * 1024;
 
     private static readonly string FontDirectory = Path.Combine(AppContext.BaseDirectory, "Assets", "Fonts");
 
@@ -161,7 +161,7 @@ public sealed class SocialMediaSettingsService(
             throw new InvalidOperationException("Bitte eine Schriftdatei im Format TTF oder OTF auswählen.");
         if (!HasRequiredTables(data)) throw new InvalidOperationException("Die Schriftdatei ist beschädigt oder ungültig.");
 
-        var path = Path.GetTempFileName();
+        var path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
         try
         {
             File.WriteAllBytes(path, data);

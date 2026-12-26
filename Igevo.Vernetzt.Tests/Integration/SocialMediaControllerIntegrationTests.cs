@@ -89,6 +89,43 @@ public sealed class SocialMediaControllerIntegrationTests
     }
 
     [TestMethod]
+    public async Task Manager_EditsPublishesDiscardsAndDeletesPosts()
+    {
+        var post = await ReadAsync(await SendAsync(HttpMethod.Post, "posts", "Manager", JsonContent.Create(new CreateSocialPostDto { EventId = _eventId })));
+        var update = new UpdateSocialPostDto { Caption = "Neuer Text", ScheduledAtUtc = post.ScheduledAtUtc };
+        post = await ReadAsync(await SendAsync(HttpMethod.Put, $"posts/{post.Id}", "Manager", JsonContent.Create(update)));
+        Assert.AreEqual("Neuer Text", post.Caption);
+        Assert.AreEqual(post.Version, (await ReadAsync(await SendAsync(HttpMethod.Get, $"posts/{post.Id}", "Manager"))).Version);
+
+        var approval = JsonContent.Create(new ApproveSocialPostDto { Version = post.Version });
+        await ReadAsync(await SendAsync(HttpMethod.Post, $"posts/{post.Id}/approve", "Manager", approval));
+        Assert.AreEqual(SocialPostStatus.Published, (await ReadAsync(await SendAsync(HttpMethod.Post, $"posts/{post.Id}/published", "Manager"))).Status);
+        Assert.AreEqual(HttpStatusCode.BadRequest, (await SendAsync(HttpMethod.Delete, $"posts/{post.Id}", "Manager")).StatusCode);
+
+        var second = await ReadAsync(await SendAsync(HttpMethod.Post, "posts", "Manager", JsonContent.Create(new CreateSocialPostDto { EventId = _eventId })));
+        await ReadAsync(await SendAsync(HttpMethod.Post, $"posts/{second.Id}/discard", "Manager"));
+        Assert.AreEqual(SocialPostStatus.Draft, (await ReadAsync(await SendAsync(HttpMethod.Post, $"posts/{second.Id}/reopen", "Manager"))).Status);
+        await ReadAsync(await SendAsync(HttpMethod.Post, $"posts/{second.Id}/discard", "Manager"));
+        Assert.AreEqual(HttpStatusCode.OK, (await SendAsync(HttpMethod.Delete, $"posts/{second.Id}", "Manager")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, (await SendAsync(HttpMethod.Get, $"posts/{second.Id}", "Manager")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, (await SendAsync(HttpMethod.Get, $"posts/{second.Id}/archive", "Manager")).StatusCode);
+    }
+
+    [TestMethod]
+    public async Task Admin_SavesSettingsAndRemovesFiles()
+    {
+        var valid = await SendAsync(HttpMethod.Put, "settings", "SystemAdmin", JsonContent.Create(new SocialSettingsDto { EventLeadDays = [5] }));
+        var saved = (await valid.Content.ReadFromJsonAsync<ApiResponse<SocialSettingsResultDto>>())!.Data!;
+        CollectionAssert.AreEqual(new[] { 5 }, saved.Settings.EventLeadDays.ToArray());
+        var invalid = await SendAsync(HttpMethod.Put, "settings", "SystemAdmin", JsonContent.Create(new SocialSettingsDto { EventLeadDays = [91] }));
+        Assert.AreEqual(HttpStatusCode.BadRequest, invalid.StatusCode);
+
+        Assert.AreEqual(HttpStatusCode.OK, (await SendAsync(HttpMethod.Delete, "settings/files/TitleBackground", "SystemAdmin")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, (await SendAsync(HttpMethod.Delete, "settings/files/99", "SystemAdmin")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.Forbidden, (await SendAsync(HttpMethod.Delete, "settings/files/TitleBackground", "Manager")).StatusCode);
+    }
+
+    [TestMethod]
     public async Task Admin_UploadsBackgroundAndSeesPreview()
     {
         using var image = new MagickImage(MagickColors.Red, 540, 675) { Format = MagickFormat.Png };

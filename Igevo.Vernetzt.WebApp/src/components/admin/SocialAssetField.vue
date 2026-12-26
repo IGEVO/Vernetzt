@@ -17,6 +17,8 @@ async function upload(event: Event): Promise<void> {
   const file = target.files?.[0]
   target.value = ''
   if (!file) return
+  const limit = props.asset < 2 ? 7 : 5
+  if (file.size > limit * 1024 * 1024) { ui.notify(`Die Datei ist zu groß (maximal ${limit} MB).`, 'warning'); return }
   busy.value = true
   try {
     const form = new FormData()
@@ -46,7 +48,7 @@ async function remove(): Promise<void> {
       <div>{{ label }}</div>
       <div class="text-body-small text-medium-emphasis">{{ uploaded ? 'Eigene Datei' : fallback }}</div>
     </div>
-    <input ref="input" type="file" hidden :accept="asset < 2 ? 'image/jpeg,image/png,image/webp' : '.ttf,.otf'" @change="upload">
+    <input ref="input" type="file" hidden :aria-label="label" :accept="asset < 2 ? 'image/jpeg,image/png,image/webp' : '.ttf,.otf'" @change="upload">
     <v-btn v-if="uploaded" size="small" variant="text" color="error" :disabled="busy" :aria-label="`${label} entfernen`" @click="remove">Entfernen</v-btn>
     <v-btn size="small" variant="tonal" :loading="busy" :aria-label="`${label} hochladen`" @click="input?.click()">{{ uploaded ? 'Ersetzen' : 'Hochladen' }}</v-btn>
   </div>

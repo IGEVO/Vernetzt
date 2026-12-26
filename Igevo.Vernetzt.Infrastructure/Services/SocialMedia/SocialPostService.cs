@@ -564,7 +564,7 @@ public sealed partial class SocialPostService(
 
     // ─── Helpers ───────────────────────────────────────────────────────────
 
-    private async Task<T> RunExclusiveAsync<T>(Func<Task<T>> action, CancellationToken cancellationToken)
+    private static async Task<T> RunExclusiveAsync<T>(Func<Task<T>> action, CancellationToken cancellationToken)
     {
         await Gate.WaitAsync(cancellationToken);
         try
@@ -608,7 +608,7 @@ public sealed partial class SocialPostService(
 
     private static string GetTitle(SocialPost post, Content? content = null) => post.Month is { } month
         ? $"Monatsübersicht {SocialText.MonthName(month)} {month.Year}"
-        : (content?.Selected.FirstOrDefault() ?? post.Event)?.Title ?? "Gelöschter Termin";
+        : (content?.Selected is [var first, ..] ? first : post.Event)?.Title ?? "Gelöschter Termin";
 
     private string? GetPublicUrl(Event e)
     {

@@ -155,7 +155,7 @@ public class SocialMediaController(ISocialPostService posts, ISocialMediaSetting
     /// </summary>
     [HttpPost("settings/files/{asset}")]
     [Authorize(Roles = AdminRole)]
-    [RequestSizeLimit(16 * 1024 * 1024)]
+    [RequestSizeLimit(8 * 1024 * 1024)]
     [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     public Task<ActionResult> UploadTemplateFile(SocialAsset asset, IFormFile? file, CancellationToken cancellationToken = default) =>
