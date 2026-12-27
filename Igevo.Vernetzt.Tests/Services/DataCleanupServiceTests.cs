@@ -1,3 +1,4 @@
+using Igevo.Vernetzt.Core.Enums;
 using Igevo.Vernetzt.Core.Configuration;
 using Igevo.Vernetzt.Core.Entities;
 using Igevo.Vernetzt.Core.Interfaces.Repositories;
@@ -242,5 +243,35 @@ public class DataCleanupServiceTests
         var result = await CreateService().RunCleanupAsync();
 
         Assert.AreEqual(1, result.DeletedPastEvents);
+    }
+
+    [TestMethod]
+    public async Task RunCleanupAsync_SocialPosts_DeletesImagesFirstThenFinishedPosts()
+    {
+        var published = await SeedSocialPostAsync(SocialPostStatus.Published, 31);
+        var recent = await SeedSocialPostAsync(SocialPostStatus.Discarded, 29);
+        var draft = await SeedSocialPostAsync(SocialPostStatus.Draft, 400);
+        var old = await SeedSocialPostAsync(SocialPostStatus.Published, 400);
+
+        var result = await CreateService().RunCleanupAsync();
+
+        Assert.AreEqual(1, result.DeletedSocialPosts);
+        var remaining = await _dbContext.SocialPosts.AsNoTracking().ToDictionaryAsync(p => p.Id, p => p.ImageCount);
+        CollectionAssert.AreEquivalent(new[] { published, recent, draft }, remaining.Keys);
+        Assert.AreEqual(0, remaining[published]);
+        Assert.AreEqual(2, remaining[recent]);
+        Assert.AreEqual(2, remaining[draft]);
+        _fileStorageMock.Verify(f => f.DeleteDirectoryAsync($"social-posts/{old}", It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    private async Task<Guid> SeedSocialPostAsync(SocialPostStatus status, int ageInDays)
+    {
+        var post = new SocialPost { Status = status, ImageCount = 2 };
+        _dbContext.SocialPosts.Add(post);
+        await _dbContext.SaveChangesAsync();
+        // SaveChanges always sets the current time.
+        var updated = DateTime.UtcNow.AddDays(-ageInDays);
+        await _dbContext.SocialPosts.Where(p => p.Id == post.Id).ExecuteUpdateAsync(p => p.SetProperty(x => x.UpdatedAt, updated));
+        return post.Id;
     }
 }

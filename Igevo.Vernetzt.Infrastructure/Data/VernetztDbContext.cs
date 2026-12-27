@@ -105,6 +105,9 @@ public class VernetztDbContext : IdentityUserContext<
     public DbSet<HolidaySource> HolidaySources => Set<HolidaySource>();
     public DbSet<HolidayEntry> HolidayEntries => Set<HolidayEntry>();
 
+    // Social media posts of the operator
+    public DbSet<SocialPost> SocialPosts => Set<SocialPost>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -531,6 +534,36 @@ public class VernetztDbContext : IdentityUserContext<
                 "CK_HolidayEntry_DateRange",
                 "\"EndDate\" >= \"StartDate\""));
         });
+
+        modelBuilder.Entity<SocialPost>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            // At most one automatic post per event and lead time, and one overview per month.
+            entity.HasIndex(e => new { e.EventId, e.LeadDays }).IsUnique();
+            entity.HasIndex(e => e.Month).IsUnique();
+            entity.HasIndex(e => e.Status);
+            entity.Property(e => e.Fingerprint).HasMaxLength(64);
+            ConfigureJsonList(entity.Property(e => e.Items));
+            ConfigureJsonList(entity.Property(e => e.ExcludedMediaIds));
+            ConfigureJsonList(entity.Property(e => e.Warnings));
+
+            // Published posts outlive the event; open ones are removed by SocialPostService.
+            entity.HasOne(e => e.Event)
+                .WithMany()
+                .HasForeignKey(e => e.EventId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+    }
+
+    private static void ConfigureJsonList<T>(PropertyBuilder<List<T>> property) where T : notnull
+    {
+        property.HasConversion(new ValueConverter<List<T>, string>(
+                v => JsonSerializer.Serialize(v, JsonSerializerOptions.Default),
+                v => JsonSerializer.Deserialize<List<T>>(v, JsonSerializerOptions.Default) ?? new List<T>()))
+            .Metadata.SetValueComparer(new ValueComparer<List<T>>(
+                (a, b) => a!.SequenceEqual(b!),
+                v => v.Aggregate(0, (hash, item) => HashCode.Combine(hash, item.GetHashCode())),
+                v => v.ToList()));
     }
 
     private static readonly JsonSerializerOptions SocialMediaLinkJsonOptions = new()

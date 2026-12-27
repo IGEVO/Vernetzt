@@ -81,6 +81,7 @@ export default defineConfig({
         { title: 'Gruppen', path: '/app/gruppen', icon: 'users-round' },
         { title: 'Kontakte', path: '/app/kontakte', icon: 'users' },
         { title: 'Hauptkalender', path: '/app/hauptkalender', icon: 'calendar' },
+        { title: 'Social Media', path: '/app/social-media', icon: 'megaphone' },
         { title: 'E-Mail versenden', path: '/app/email-versenden', icon: 'send' },
         { title: 'Mein Profil', path: '/app/mein-profil', icon: 'user-round' },
         { title: 'Persönliche Adresse und Amtsadresse', path: '/app/amtsadressen', icon: 'briefcase' },

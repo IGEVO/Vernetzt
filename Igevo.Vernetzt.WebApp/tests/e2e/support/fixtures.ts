@@ -51,8 +51,8 @@ export const test = base.extend<Fixtures>({
 })
 
 /** Fails on serious or critical accessibility violations (axe) inside `selector`. */
-export async function expectAccessible(page: Page, selector = 'body'): Promise<void> {
-  const results = await new AxeBuilder({ page }).include(selector).analyze()
+export async function expectAccessible(page: Page, selector = 'body', disabledRules: string[] = []): Promise<void> {
+  const results = await new AxeBuilder({ page }).include(selector).disableRules(disabledRules).analyze()
   const serious = results.violations.filter((item) => ['critical', 'serious'].includes(item.impact ?? ''))
   expect(serious.map((item) => `${item.id}: ${item.help} (${item.nodes.length}x)`)).toEqual([])
 }

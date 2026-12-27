@@ -34,6 +34,11 @@
     <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="15.1.2" />
   </ItemGroup>
 
+  <!-- Default font of the social media images: the container has no system fonts. -->
+  <ItemGroup>
+    <None Update="Assets\Fonts\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

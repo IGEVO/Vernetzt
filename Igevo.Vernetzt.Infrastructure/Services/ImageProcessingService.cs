@@ -420,7 +420,7 @@ public class ImageProcessingService : IImageProcessingService
         }
     }
 
-    private static bool ExceedsPixelLimit(byte[] data, MagickReadSettings settings)
+    internal static bool ExceedsPixelLimit(byte[] data, MagickReadSettings settings)
     {
         var info = new MagickImageInfo(data, settings);
         return (ulong)info.Width * info.Height > MaximumPixels;

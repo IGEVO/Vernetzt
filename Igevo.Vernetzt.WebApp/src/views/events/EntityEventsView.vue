@@ -650,7 +650,7 @@ function formatEvent(item: EventDto): string {
         <v-checkbox
           v-model="form.isHighlight"
           label="Highlight"
-          hint="Highlights werden im Hauptkalender und im öffentlichen Portal hervorgehoben."
+          hint="Highlights werden im Hauptkalender und im öffentlichen Portal hervorgehoben. Termin und Bilder können nach Freigabe auch auf Facebook und Instagram erscheinen."
           persistent-hint
           density="comfortable"
           class="mb-3"

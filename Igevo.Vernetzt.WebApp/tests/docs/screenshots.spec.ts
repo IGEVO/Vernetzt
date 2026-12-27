@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { test as base, expect, type Locator, type Page } from '@playwright/test'
 import { MockApi } from '../e2e/support/mockApi'
 import * as data from '../e2e/support/data'
-import type { ContactAssignmentDto, UserDto } from '../../src/types/api'
+import type { ContactAssignmentDto, SocialPostDto, UserDto } from '../../src/types/api'
 
 /**
  * Screenshots for the user documentation, rendered against the mocked API with sample data.
@@ -17,7 +19,8 @@ const ada = data.admin({ email: 'ada.admin@gemeinde.test' })
 
 const test = base.extend<{ api: MockApi; signIn: (user?: UserDto, options?: { hasPasskey?: boolean }) => Promise<void> }>({
   api: async ({ page }, use, testInfo) => {
-    await page.clock.setFixedTime(NOW)
+    // Not setFixedTime(): Vue drops clicks whose timestamp is not later than the rendering of the element.
+    await page.clock.install({ time: NOW })
     await page.addInitScript(() => {
       if ('PublicKeyCredential' in window) Object.defineProperty(PublicKeyCredential, 'isConditionalMediationAvailable', { value: async () => false })
     })
@@ -342,6 +345,30 @@ test('admin', async ({ page, api, signIn }) => {
     .get('/api/holidays/sources', [{ id: 's1', name: 'Schulferien', url: 'https://example.org/schulferien.ics', isEnabled: true, lastSyncedAt: '2026-11-20T03:00:00Z', lastSyncError: null, entryCount: 12 }])
   await page.goto('/admin/holidays')
   await shot(page, 'admin-ferien')
+
+  const post: SocialPostDto = {
+    id: 'p1', kind: 1, status: 0, title: 'Monatsübersicht Dezember 2026', scheduledAtUtc: '2026-11-28T09:00:00Z', imageCount: 2, needsReview: false, version: 'v1',
+    publishedAt: null, approvedAt: null, approvedByName: null, warnings: [], blockingReasons: [], media: [],
+    caption: 'Veranstaltungen im Dezember 2026:\n\n05. + 06.12. Weihnachtsmarkt\n12.12. Adventskonzert',
+    events: [
+      { eventId: 'e1', title: 'Weihnachtsmarkt', location: 'Marktplatz', organizer: 'TSV Musterstadt', date: '05. + 06.12.', isHighlight: true, selected: true },
+      { eventId: 'e2', title: 'Adventskonzert', location: 'Stadtkirche', organizer: 'Musikverein Harmonie', date: '12.12.', isHighlight: true, selected: true },
+      { eventId: 'e3', title: 'Skatturnier', location: 'Vereinsheim', organizer: 'TSV Musterstadt', date: '18.12.', isHighlight: false, selected: false }
+    ]
+  }
+  api.get('/api/social-media/posts', [post]).get('/api/social-media/posts/:id', post)
+  await page.route('**/api/social-media/posts/*/images/*', (route) => route.fulfill({ path: fileURLToPath(new URL('./social-post.jpg', import.meta.url)) }))
+  await page.goto('/social-media')
+  await page.getByText(post.title).click()
+  await shot(page, 'social-media')
+
+  const sample = readFileSync(new URL('./social-post.jpg', import.meta.url)).toString('base64')
+  api.get('/api/social-media/settings', data.socialSettings()).post('/api/social-media/settings/preview', [sample])
+  await page.goto('/admin/social-media')
+  await shot(page, 'social-media-zeitplan')
+  await page.getByRole('tab', { name: 'Vorlage' }).click()
+  await page.getByAltText('Vorschau der Titelseite').waitFor()
+  await shot(page, 'social-media-vorlage')
 
   api
     .get('/api/settings', { contactName: 'Gemeindeverwaltung', contactEmail: 'vernetzt@gemeinde.test', privacyPolicyMode: 'link', privacyPolicyUrl: 'https://gemeinde.test/datenschutz' })

@@ -21,6 +21,7 @@ const routes: RouteRecordRaw[] = [
       { path: 'einstellungen', alias: '/settings', redirect: { path: '/konto', query: { tab: 'sicherheit' } } },
       { path: 'calendar/main', component: () => import('@/views/events/CalendarView.vue'), meta: { title: 'Kalender' } },
       { path: 'emails/send', component: () => import('@/views/email/SendEmailView.vue'), meta: { title: 'E-Mail versenden' } },
+      { path: 'social-media', component: () => import('@/views/SocialMediaView.vue'), meta: { title: 'Social Media', roles: ['SystemAdmin', 'Manager'] } },
       { path: 'admin/club-types', component: () => import('@/views/admin/NamedEntitiesView.vue'), props: { kind: 'club-types' }, meta: { title: 'Vereinstypen', roles: ['SystemAdmin', 'Manager'] } },
       { path: 'admin/contact-positions', component: () => import('@/views/admin/NamedEntitiesView.vue'), props: { kind: 'contact-positions' }, meta: { title: 'Kontaktpositionen', roles: ['SystemAdmin', 'Manager'] } },
       { path: 'admin/locations', component: () => import('@/views/admin/LocationsView.vue'), meta: { title: 'Standorte', roles: ['SystemAdmin', 'Manager'] } },
@@ -28,6 +29,7 @@ const routes: RouteRecordRaw[] = [
       { path: 'admin/pending', component: () => import('@/views/admin/PendingItemsView.vue'), meta: { title: 'Ausstehende Bestätigungen', roles: ['SystemAdmin', 'Manager'] } },
       { path: 'admin/users', component: () => import('@/views/admin/UsersView.vue'), meta: { title: 'Benutzerverwaltung', roles: ['SystemAdmin', 'Manager'] } },
       { path: 'admin/audit-log', component: () => import('@/views/admin/AuditLogView.vue'), meta: { title: 'Audit-Log', roles: ['SystemAdmin'] } },
+      { path: 'admin/social-media', component: () => import('@/views/admin/SocialMediaSettingsView.vue'), meta: { title: 'Social-Media-Einstellungen', roles: ['SystemAdmin'] } },
       { path: 'admin/settings', component: () => import('@/views/admin/AdminSettingsView.vue'), meta: { title: 'Systemeinstellungen', roles: ['SystemAdmin'] } }
     ]
   },

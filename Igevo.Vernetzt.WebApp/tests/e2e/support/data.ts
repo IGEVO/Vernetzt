@@ -1,6 +1,6 @@
 import type {
   CalendarFeedTokenDto, ClubDto, ClubSummaryDto, ContactAssignmentDto, ContactDto, DepartmentDto, DepartmentSummaryDto,
-  EventDto, LocationSummaryDto, MyContactAssignmentDto, NamedEntityDto, PagedResult, RecipientCandidateDto, UserDto
+  EventDto, LocationSummaryDto, MyContactAssignmentDto, NamedEntityDto, PagedResult, RecipientCandidateDto, SocialSettingsResultDto, UserDto
 } from '../../../src/types/api'
 
 /** Test data factories: sensible defaults, override only what a test cares about. */
@@ -93,3 +93,16 @@ export function paged<T>(items: T[], page = 1, pageSize = 12): PagedResult<T> {
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize))
   return { items, totalCount: items.length, page, pageSize, totalPages, hasPreviousPage: page > 1, hasNextPage: page < totalPages }
 }
+
+export const socialSettings = (): SocialSettingsResultDto => ({
+  assets: [],
+  settings: {
+    enabled: false, eventLeadDays: [14, 3], monthlyEnabled: true, monthlyLeadDays: 3, postTime: '10:00', draftDays: 7, notificationEmail: '',
+    eventCaption: '{titel}\n\n{datum}, {uhrzeit}\n{ort}\n\n{beschreibung}', monthlyCaption: 'Veranstaltungen im {monat} {jahr}:\n\n{termine}',
+    template: {
+      backgroundColor: '#0D4A70', titleX: 100, titleY: 950, titleWidth: 880, titleAlign: 'right', monthColor: '#FFFFFF', monthSize: 170, yearColor: '#FFFFFF', yearSize: 170,
+      eventsX: 100, eventsY: 100, eventsWidth: 780, eventsHeight: 1150, dateColor: '#FFB000', dateSize: 104, eventTitleColor: '#FFFFFF', eventTitleSize: 86,
+      detailColor: '#FFFFFF', detailSize: 70, organizerSize: 52
+    }
+  }
+})

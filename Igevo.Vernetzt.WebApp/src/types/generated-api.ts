@@ -5819,6 +5819,730 @@ export interface paths {
         readonly patch?: never;
         readonly trace?: never;
     };
+    readonly "/api/social-media/posts": {
+        readonly parameters: {
+            readonly query?: never;
+            readonly header?: never;
+            readonly path?: never;
+            readonly cookie?: never;
+        };
+        readonly get: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path?: never;
+                readonly cookie?: never;
+            };
+            readonly requestBody?: never;
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["SocialPostSummaryDtoIReadOnlyListApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly put?: never;
+        readonly post: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path?: never;
+                readonly cookie?: never;
+            };
+            readonly requestBody?: {
+                readonly content: {
+                    readonly "application/json": components["schemas"]["CreateSocialPostDto"];
+                    readonly "text/json": components["schemas"]["CreateSocialPostDto"];
+                    readonly "application/*+json": components["schemas"]["CreateSocialPostDto"];
+                };
+            };
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["SocialPostDtoApiResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                readonly 400: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly delete?: never;
+        readonly options?: never;
+        readonly head?: never;
+        readonly patch?: never;
+        readonly trace?: never;
+    };
+    readonly "/api/social-media/posts/{id}": {
+        readonly parameters: {
+            readonly query?: never;
+            readonly header?: never;
+            readonly path?: never;
+            readonly cookie?: never;
+        };
+        readonly get: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path: {
+                    readonly id: string;
+                };
+                readonly cookie?: never;
+            };
+            readonly requestBody?: never;
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["SocialPostDtoApiResponse"];
+                    };
+                };
+                /** @description Not Found */
+                readonly 404: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly put: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path: {
+                    readonly id: string;
+                };
+                readonly cookie?: never;
+            };
+            readonly requestBody?: {
+                readonly content: {
+                    readonly "application/json": components["schemas"]["UpdateSocialPostDto"];
+                    readonly "text/json": components["schemas"]["UpdateSocialPostDto"];
+                    readonly "application/*+json": components["schemas"]["UpdateSocialPostDto"];
+                };
+            };
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["SocialPostDtoApiResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                readonly 400: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+                /** @description Not Found */
+                readonly 404: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly post?: never;
+        readonly delete: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path: {
+                    readonly id: string;
+                };
+                readonly cookie?: never;
+            };
+            readonly requestBody?: never;
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["BooleanApiResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                readonly 400: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+                /** @description Not Found */
+                readonly 404: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly options?: never;
+        readonly head?: never;
+        readonly patch?: never;
+        readonly trace?: never;
+    };
+    readonly "/api/social-media/posts/{id}/approve": {
+        readonly parameters: {
+            readonly query?: never;
+            readonly header?: never;
+            readonly path?: never;
+            readonly cookie?: never;
+        };
+        readonly get?: never;
+        readonly put?: never;
+        readonly post: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path: {
+                    readonly id: string;
+                };
+                readonly cookie?: never;
+            };
+            readonly requestBody?: {
+                readonly content: {
+                    readonly "application/json": components["schemas"]["ApproveSocialPostDto"];
+                    readonly "text/json": components["schemas"]["ApproveSocialPostDto"];
+                    readonly "application/*+json": components["schemas"]["ApproveSocialPostDto"];
+                };
+            };
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["SocialPostDtoApiResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                readonly 400: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+                /** @description Not Found */
+                readonly 404: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly delete?: never;
+        readonly options?: never;
+        readonly head?: never;
+        readonly patch?: never;
+        readonly trace?: never;
+    };
+    readonly "/api/social-media/posts/{id}/reopen": {
+        readonly parameters: {
+            readonly query?: never;
+            readonly header?: never;
+            readonly path?: never;
+            readonly cookie?: never;
+        };
+        readonly get?: never;
+        readonly put?: never;
+        readonly post: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path: {
+                    readonly id: string;
+                };
+                readonly cookie?: never;
+            };
+            readonly requestBody?: never;
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["SocialPostDtoApiResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                readonly 400: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+                /** @description Not Found */
+                readonly 404: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly delete?: never;
+        readonly options?: never;
+        readonly head?: never;
+        readonly patch?: never;
+        readonly trace?: never;
+    };
+    readonly "/api/social-media/posts/{id}/discard": {
+        readonly parameters: {
+            readonly query?: never;
+            readonly header?: never;
+            readonly path?: never;
+            readonly cookie?: never;
+        };
+        readonly get?: never;
+        readonly put?: never;
+        readonly post: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path: {
+                    readonly id: string;
+                };
+                readonly cookie?: never;
+            };
+            readonly requestBody?: never;
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["SocialPostDtoApiResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                readonly 400: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+                /** @description Not Found */
+                readonly 404: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly delete?: never;
+        readonly options?: never;
+        readonly head?: never;
+        readonly patch?: never;
+        readonly trace?: never;
+    };
+    readonly "/api/social-media/posts/{id}/published": {
+        readonly parameters: {
+            readonly query?: never;
+            readonly header?: never;
+            readonly path?: never;
+            readonly cookie?: never;
+        };
+        readonly get?: never;
+        readonly put?: never;
+        readonly post: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path: {
+                    readonly id: string;
+                };
+                readonly cookie?: never;
+            };
+            readonly requestBody?: never;
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["SocialPostDtoApiResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                readonly 400: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+                /** @description Not Found */
+                readonly 404: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly delete?: never;
+        readonly options?: never;
+        readonly head?: never;
+        readonly patch?: never;
+        readonly trace?: never;
+    };
+    readonly "/api/social-media/posts/{id}/images/{index}": {
+        readonly parameters: {
+            readonly query?: never;
+            readonly header?: never;
+            readonly path?: never;
+            readonly cookie?: never;
+        };
+        readonly get: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path: {
+                    readonly id: string;
+                    readonly index: number;
+                };
+                readonly cookie?: never;
+            };
+            readonly requestBody?: never;
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "image/jpeg": string;
+                        readonly "application/json": string;
+                    };
+                };
+                /** @description Not Found */
+                readonly 404: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "image/jpeg": components["schemas"]["ProblemDetails"];
+                        readonly "application/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        readonly put?: never;
+        readonly post?: never;
+        readonly delete?: never;
+        readonly options?: never;
+        readonly head?: never;
+        readonly patch?: never;
+        readonly trace?: never;
+    };
+    readonly "/api/social-media/posts/{id}/archive": {
+        readonly parameters: {
+            readonly query?: never;
+            readonly header?: never;
+            readonly path?: never;
+            readonly cookie?: never;
+        };
+        readonly get: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path: {
+                    readonly id: string;
+                };
+                readonly cookie?: never;
+            };
+            readonly requestBody?: never;
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/zip": string;
+                        readonly "application/json": string;
+                    };
+                };
+                /** @description Not Found */
+                readonly 404: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/zip": components["schemas"]["ProblemDetails"];
+                        readonly "application/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        readonly put?: never;
+        readonly post?: never;
+        readonly delete?: never;
+        readonly options?: never;
+        readonly head?: never;
+        readonly patch?: never;
+        readonly trace?: never;
+    };
+    readonly "/api/social-media/settings": {
+        readonly parameters: {
+            readonly query?: never;
+            readonly header?: never;
+            readonly path?: never;
+            readonly cookie?: never;
+        };
+        readonly get: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path?: never;
+                readonly cookie?: never;
+            };
+            readonly requestBody?: never;
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["SocialSettingsResultDtoApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly put: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path?: never;
+                readonly cookie?: never;
+            };
+            readonly requestBody?: {
+                readonly content: {
+                    readonly "application/json": components["schemas"]["SocialSettingsDto"];
+                    readonly "text/json": components["schemas"]["SocialSettingsDto"];
+                    readonly "application/*+json": components["schemas"]["SocialSettingsDto"];
+                };
+            };
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["SocialSettingsResultDtoApiResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                readonly 400: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly post?: never;
+        readonly delete?: never;
+        readonly options?: never;
+        readonly head?: never;
+        readonly patch?: never;
+        readonly trace?: never;
+    };
+    readonly "/api/social-media/settings/files/{asset}": {
+        readonly parameters: {
+            readonly query?: never;
+            readonly header?: never;
+            readonly path?: never;
+            readonly cookie?: never;
+        };
+        readonly get?: never;
+        readonly put?: never;
+        readonly post: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path: {
+                    readonly asset: components["schemas"]["SocialAsset"];
+                };
+                readonly cookie?: never;
+            };
+            readonly requestBody?: {
+                readonly content: {
+                    readonly "multipart/form-data": {
+                        /** Format: binary */
+                        readonly file?: string;
+                    };
+                };
+            };
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["BooleanApiResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                readonly 400: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly delete: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path: {
+                    readonly asset: components["schemas"]["SocialAsset"];
+                };
+                readonly cookie?: never;
+            };
+            readonly requestBody?: never;
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["BooleanApiResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                readonly 400: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly options?: never;
+        readonly head?: never;
+        readonly patch?: never;
+        readonly trace?: never;
+    };
+    readonly "/api/social-media/settings/preview": {
+        readonly parameters: {
+            readonly query?: never;
+            readonly header?: never;
+            readonly path?: never;
+            readonly cookie?: never;
+        };
+        readonly get?: never;
+        readonly put?: never;
+        readonly post: {
+            readonly parameters: {
+                readonly query?: never;
+                readonly header?: never;
+                readonly path?: never;
+                readonly cookie?: never;
+            };
+            readonly requestBody?: {
+                readonly content: {
+                    readonly "application/json": components["schemas"]["SocialTemplateDto"];
+                    readonly "text/json": components["schemas"]["SocialTemplateDto"];
+                    readonly "application/*+json": components["schemas"]["SocialTemplateDto"];
+                };
+            };
+            readonly responses: {
+                /** @description OK */
+                readonly 200: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ByteArrayIReadOnlyListApiResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                readonly 400: {
+                    headers: {
+                        readonly [name: string]: unknown;
+                    };
+                    content: {
+                        readonly "application/json": components["schemas"]["ObjectApiResponse"];
+                    };
+                };
+            };
+        };
+        readonly delete?: never;
+        readonly options?: never;
+        readonly head?: never;
+        readonly patch?: never;
+        readonly trace?: never;
+    };
     readonly "/api/Stats/dashboard": {
         readonly parameters: {
             readonly query?: never;
@@ -7494,6 +8218,9 @@ export interface components {
             /** Format: date-time */
             readonly timestamp?: string;
         };
+        readonly ApproveSocialPostDto: {
+            readonly version: string;
+        };
         readonly AssignClaimDto: {
             readonly claim: components["schemas"]["UserClaim"];
         };
@@ -7643,6 +8370,14 @@ export interface components {
         readonly BooleanApiResponse: {
             readonly success?: boolean;
             readonly data?: boolean;
+            readonly message?: string | null;
+            readonly error?: components["schemas"]["ErrorDetails"];
+            /** Format: date-time */
+            readonly timestamp?: string;
+        };
+        readonly ByteArrayIReadOnlyListApiResponse: {
+            readonly success?: boolean;
+            readonly data?: readonly string[] | null;
             readonly message?: string | null;
             readonly error?: components["schemas"]["ErrorDetails"];
             /** Format: date-time */
@@ -8067,6 +8802,12 @@ export interface components {
             readonly clubId?: string | null;
             /** Format: uuid */
             readonly departmentId?: string | null;
+        };
+        readonly CreateSocialPostDto: {
+            /** Format: uuid */
+            readonly eventId?: string | null;
+            /** Format: date */
+            readonly month?: string | null;
         };
         readonly CreateUserDto: {
             /** Format: email */
@@ -8840,6 +9581,11 @@ export interface components {
             /** Format: date-time */
             readonly timestamp?: string;
         };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        readonly SocialAsset: 0 | 1 | 2 | 3 | 4;
         readonly SocialMediaLinkDto: {
             readonly platform?: components["schemas"]["SocialMediaPlatform"];
             readonly url: string;
@@ -8849,6 +9595,156 @@ export interface components {
          * @enum {integer}
          */
         readonly SocialMediaPlatform: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+        readonly SocialPostDto: {
+            /** Format: uuid */
+            readonly id?: string;
+            readonly kind?: components["schemas"]["SocialPostKind"];
+            readonly status?: components["schemas"]["SocialPostStatus"];
+            readonly title?: string | null;
+            /** Format: date-time */
+            readonly scheduledAtUtc?: string;
+            readonly caption?: string | null;
+            readonly needsReview?: boolean;
+            /** Format: int32 */
+            readonly imageCount?: number;
+            readonly version?: string | null;
+            readonly warnings?: readonly string[] | null;
+            readonly blockingReasons?: readonly string[] | null;
+            readonly events?: readonly components["schemas"]["SocialPostEventDto"][] | null;
+            readonly media?: readonly components["schemas"]["SocialPostMediaDto"][] | null;
+            /** Format: date-time */
+            readonly approvedAt?: string | null;
+            readonly approvedByName?: string | null;
+            /** Format: date-time */
+            readonly publishedAt?: string | null;
+        };
+        readonly SocialPostDtoApiResponse: {
+            readonly success?: boolean;
+            readonly data?: components["schemas"]["SocialPostDto"];
+            readonly message?: string | null;
+            readonly error?: components["schemas"]["ErrorDetails"];
+            /** Format: date-time */
+            readonly timestamp?: string;
+        };
+        readonly SocialPostEventDto: {
+            /** Format: uuid */
+            readonly eventId?: string;
+            readonly title?: string | null;
+            readonly location?: string | null;
+            readonly organizer?: string | null;
+            readonly date?: string | null;
+            readonly isHighlight?: boolean;
+            readonly selected?: boolean;
+            readonly shortTitle?: string | null;
+            readonly shortLocation?: string | null;
+        };
+        readonly SocialPostItemDto: {
+            /** Format: uuid */
+            readonly eventId?: string;
+            readonly shortTitle?: string | null;
+            readonly shortLocation?: string | null;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        readonly SocialPostKind: 0 | 1;
+        readonly SocialPostMediaDto: {
+            /** Format: uuid */
+            readonly id?: string;
+            readonly fileName?: string | null;
+            readonly previewUrl?: string | null;
+            readonly selected?: boolean;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        readonly SocialPostStatus: 0 | 1 | 2 | 3 | 4;
+        readonly SocialPostSummaryDto: {
+            /** Format: uuid */
+            readonly id?: string;
+            readonly kind?: components["schemas"]["SocialPostKind"];
+            readonly status?: components["schemas"]["SocialPostStatus"];
+            readonly title?: string | null;
+            /** Format: date-time */
+            readonly scheduledAtUtc?: string;
+            /** Format: int32 */
+            readonly imageCount?: number;
+            readonly needsReview?: boolean;
+            readonly version?: string | null;
+            /** Format: date-time */
+            readonly publishedAt?: string | null;
+        };
+        readonly SocialPostSummaryDtoIReadOnlyListApiResponse: {
+            readonly success?: boolean;
+            readonly data?: readonly components["schemas"]["SocialPostSummaryDto"][] | null;
+            readonly message?: string | null;
+            readonly error?: components["schemas"]["ErrorDetails"];
+            /** Format: date-time */
+            readonly timestamp?: string;
+        };
+        readonly SocialSettingsDto: {
+            readonly enabled?: boolean;
+            readonly eventLeadDays: readonly number[];
+            readonly monthlyEnabled?: boolean;
+            /** Format: int32 */
+            readonly monthlyLeadDays?: number;
+            readonly postTime: string;
+            /** Format: int32 */
+            readonly draftDays?: number;
+            readonly notificationEmail?: string | null;
+            readonly eventCaption: string;
+            readonly monthlyCaption: string;
+            readonly template: components["schemas"]["SocialTemplateDto"];
+        };
+        readonly SocialSettingsResultDto: {
+            readonly settings?: components["schemas"]["SocialSettingsDto"];
+            readonly assets?: readonly components["schemas"]["SocialAsset"][] | null;
+        };
+        readonly SocialSettingsResultDtoApiResponse: {
+            readonly success?: boolean;
+            readonly data?: components["schemas"]["SocialSettingsResultDto"];
+            readonly message?: string | null;
+            readonly error?: components["schemas"]["ErrorDetails"];
+            /** Format: date-time */
+            readonly timestamp?: string;
+        };
+        readonly SocialTemplateDto: {
+            readonly backgroundColor: string;
+            /** Format: int32 */
+            readonly titleX?: number;
+            /** Format: int32 */
+            readonly titleY?: number;
+            /** Format: int32 */
+            readonly titleWidth?: number;
+            readonly titleAlign: string;
+            readonly monthColor: string;
+            /** Format: int32 */
+            readonly monthSize?: number;
+            readonly yearColor: string;
+            /** Format: int32 */
+            readonly yearSize?: number;
+            /** Format: int32 */
+            readonly eventsX?: number;
+            /** Format: int32 */
+            readonly eventsY?: number;
+            /** Format: int32 */
+            readonly eventsWidth?: number;
+            /** Format: int32 */
+            readonly eventsHeight?: number;
+            readonly dateColor: string;
+            /** Format: int32 */
+            readonly dateSize?: number;
+            readonly eventTitleColor: string;
+            /** Format: int32 */
+            readonly eventTitleSize?: number;
+            readonly detailColor: string;
+            /** Format: int32 */
+            readonly detailSize?: number;
+            /** Format: int32 */
+            readonly organizerSize?: number;
+        };
         readonly StringApiResponse: {
             readonly success?: boolean;
             readonly data?: string | null;
@@ -8962,6 +9858,13 @@ export interface components {
             readonly error?: components["schemas"]["ErrorDetails"];
             /** Format: date-time */
             readonly timestamp?: string;
+        };
+        readonly UpdateSocialPostDto: {
+            readonly caption: string;
+            /** Format: date-time */
+            readonly scheduledAtUtc?: string;
+            readonly items: readonly components["schemas"]["SocialPostItemDto"][];
+            readonly excludedMediaIds: readonly string[];
         };
         readonly UpdateUserDto: {
             readonly firstName: string;

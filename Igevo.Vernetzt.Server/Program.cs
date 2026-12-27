@@ -17,6 +17,7 @@ using Igevo.Vernetzt.Infrastructure.Identity;
 using Igevo.Vernetzt.Infrastructure.Observability;
 using Igevo.Vernetzt.Infrastructure.Repositories;
 using Igevo.Vernetzt.Infrastructure.Services;
+using Igevo.Vernetzt.Infrastructure.Services.SocialMedia;
 using Igevo.Vernetzt.Infrastructure.Storage;
 using Igevo.Vernetzt.Infrastructure.Validators;
 using FluentValidation;
@@ -230,6 +231,12 @@ builder.Services.AddHttpClient<IHolidayFeedFetcher, HolidayFeedFetcher>(client =
     .ConfigurePrimaryHttpMessageHandler(() => HolidayFeedFetcher.CreateHandler(allowPrivateHolidayFeeds));
 builder.Services.AddScoped<IHolidayService, HolidayService>();
 builder.Services.AddHostedService<Igevo.Vernetzt.Server.Services.HolidaySyncBackgroundService>();
+
+// Social media posts of the operator: drafts, approval and rendering
+builder.Services.AddScoped<SocialMediaSettingsService>();
+builder.Services.AddScoped<ISocialMediaSettingsService>(sp => sp.GetRequiredService<SocialMediaSettingsService>());
+builder.Services.AddScoped<ISocialPostService, SocialPostService>();
+builder.Services.AddHostedService<Igevo.Vernetzt.Server.Services.SocialMediaBackgroundService>();
 
 // Email relay services
 builder.Services.AddScoped<IEmailRelayService, EmailRelayService>();
